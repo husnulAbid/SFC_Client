@@ -70,7 +70,15 @@ const Sidebar: any = () => {
         </li>
 
         {isItemOpen_2 && (
+          
           <ul className="sub-menu">
+            <Link
+              to="/future_prediction/network_rtt"
+              style={{ textDecoration: "none" }}
+            >
+              <li>Network RTT</li>
+            </Link>
+
             <Link
               to="/future_prediction/housing_price"
               style={{ textDecoration: "none" }}
