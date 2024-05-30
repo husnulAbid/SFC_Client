@@ -25,7 +25,7 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
       x: {
         title: {
           display: true,
-          text: 'Date time' as string,
+          text: 'DateTime' as string,
           color: 'white',
         },
         ticks:{
@@ -58,7 +58,7 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
 
   return (
     <div className="multi-line-chart-container">
-      <h6>RTT Value</h6>
+      <h6>Actual vs Predicted RTT Values</h6>
 
       <div className="mult-line-chart">
         <Line data={data} options={options}/>
