@@ -11,3 +11,11 @@
   float: left;
   margin-left: 17%;
 }
+
+.outputRttPredictionSection{
+  float: left;
+  display: inline-flex;
+  margin-top: 5%;
+  margin-left: 0%;
+  width: 120%;
+}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import React from "react";
 import Sidebar from "../SideBar";
 import ScrollableDropdown from "../Common/ScrollableDropdown";
+import MultiLineChart from "../Common/MultiLineChart";
 
 import "../../assets/css/NetworkRtt.css";
 
@@ -12,7 +13,7 @@ const fastapi_project_url = 'http://127.0.0.1:5100';
 const fetchRttPredictionData = async (
   circuit_id: number
 ) => {
-  const apiUrl = `${fastapi_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=6&target_att=maxrtt_avg&hour_ahead=24`;
+  const apiUrl = `${fastapi_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=168&target_att=maxrtt_avg&hour_ahead=24`;
 
   try {
     const response = await fetch(apiUrl);
@@ -40,6 +41,10 @@ function NetworkRTT() {
     { key: string; value: string } | undefined
   >({ key: optionsCircuitID[0].key, value: optionsCircuitID[0].value });
 
+  const [lineChartLabel, setLineChartLabel] = useState<string[]>([]);
+  const [lineChartDataActual, setLineChartDataActual] = useState<number[]>([]);
+  const [lineChartDataPredicted, setLineChartDataPredicted] = useState<number[]>([]);
+
   const handleSelectedCircuitID = async (optionsCircuitID: {
     key: string;
     value: string;
@@ -51,10 +56,36 @@ function NetworkRTT() {
     try {
       const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key));
       const predictionData = rtt_PredictionApiData["prediction_values"];
+
+      const chartLabels = predictionData.map((item: any) => item.date_time);
+      const lineChartDataActual = predictionData.map((item: any) => item.actual_rtt);
+      const lineChartDataPredicted = predictionData.map((item: any) => item.predicted_rtt);
+
+      setLineChartLabel(chartLabels);
+      setLineChartDataActual(lineChartDataActual);
+      setLineChartDataPredicted(lineChartDataPredicted);
       
     } catch (error: any) {
       console.error(error.message);
     }
+  };
+
+  const chartData = {
+    labels: lineChartLabel,
+    datasets: [
+      {
+        label: 'Actual',
+        data: lineChartDataActual,
+        borderColor: "#BCF5FF",
+        fill: true,
+      },
+      {
+        label: 'Predicted',
+        data: lineChartDataPredicted,
+        borderColor: "#db7093",
+        fill: true,
+      },
+    ],
   };
 
   return (
@@ -62,7 +93,7 @@ function NetworkRTT() {
       <Sidebar />
 
       <div className="mainBody">
-        <h5>Network RTT</h5>
+        <h5>Network RTT Prediction</h5>
 
         <div className="inputNetworkRtt">
           <div className="selectCircuitIdDropdown">
@@ -79,6 +110,10 @@ function NetworkRTT() {
           >
             Show Prediction{" "}
           </button>
+        </div>
+
+        <div className="outputRttPredictionSection">
+          <MultiLineChart data={chartData} />
         </div>
 
       </div>

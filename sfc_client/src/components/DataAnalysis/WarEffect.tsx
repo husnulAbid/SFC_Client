@@ -69,7 +69,6 @@ function WarEffect() {
       setLineChartTitle("Effects on " + String(selectedMetricType?.value).substring(0, String(selectedMetricType?.value).indexOf("(")));
       setLineChartYLabel(String(selectedMetricType?.value).substring(String(selectedMetricType?.value).indexOf("(") + 1, String(selectedMetricType?.value).indexOf(")")));
       setLineChartLegend(String(selectedMetricType?.key));
-
     } catch (error: any) {
       console.error(error.message);
     }
@@ -90,7 +89,6 @@ function WarEffect() {
   return (
     <div>
       <Sidebar />
-
       <div className="mainBody">
         <h5>War Effect on Bangladesh</h5>
 
@@ -110,7 +108,7 @@ function WarEffect() {
             Show Graph{" "}
           </button>
         </div>
-
+    
         <div className="outputWarEffectSection">
           <LineChart data={chartData} title={lineChartTitle} y_label={lineChartYLabel} />
         </div>

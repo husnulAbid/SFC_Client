@@ -44,6 +44,7 @@ const LineChart: React.FC<LineChartProps> = ({ data, title, y_label }) => {
           color: 'white'
         }
       },
+      
     },    
     plugins: {
       legend: {
