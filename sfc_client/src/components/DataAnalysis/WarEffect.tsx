@@ -6,6 +6,7 @@ import LineChart from "../Common/LineChart";
 
 import "../../assets/css/WarEffect.css";
 
+
 const fastapi_project_url = 'http://127.0.0.1:5100';
 
 const fetchWarEffectData = async (

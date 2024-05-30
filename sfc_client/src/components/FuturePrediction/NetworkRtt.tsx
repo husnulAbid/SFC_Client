@@ -7,6 +7,27 @@ import ScrollableDropdown from "../Common/ScrollableDropdown";
 import "../../assets/css/NetworkRtt.css";
 
 
+const fastapi_project_url = 'http://127.0.0.1:5100';
+
+const fetchRttPredictionData = async (
+  circuit_id: number
+) => {
+  const apiUrl = `${fastapi_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=6&target_att=maxrtt_avg&hour_ahead=24`;
+
+  try {
+    const response = await fetch(apiUrl);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+
+    const network_rtt_prediction_data = await response.json();
+    return network_rtt_prediction_data;
+  } catch (error: any) {
+    throw new Error(`Error fetching data from the API: ${error.message}`);
+  }
+};
+
+
 function NetworkRTT() {
 
   const optionsCircuitID = [
@@ -28,8 +49,9 @@ function NetworkRTT() {
 
   const handleShowPrediction = async () => {
     try {
-      console.log('button clicked at rtt');
-
+      const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key));
+      const predictionData = rtt_PredictionApiData["prediction_values"];
+      
     } catch (error: any) {
       console.error(error.message);
     }
