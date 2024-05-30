@@ -6,11 +6,13 @@ import LineChart from "../Common/LineChart";
 
 import "../../assets/css/WarEffect.css";
 
+const fastapi_project_url = 'http://127.0.0.1:5100';
+
 const fetchWarEffectData = async (
   metric_name: string,
   year_duration: number
 ) => {
-  const apiUrl = `http://127.0.0.1:5100/analysis/war_effect_data?metric_name=${metric_name}&year_duration=${year_duration}`;
+  const apiUrl = `${fastapi_project_url}/analysis/war_effect_data?metric_name=${metric_name}&year_duration=${year_duration}`;
 
   try {
     const response = await fetch(apiUrl);
