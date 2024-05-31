@@ -10,12 +10,12 @@ interface DateTimeRangeSliderProps {
 
 
 const DateTimeSlider: React.FC<DateTimeRangeSliderProps> = ({ onDateRangeChange }) => {
-  const minDate = new Date('2023-11-10T00:00:00').getTime();
+  const minDate = new Date('2023-11-11T00:00:00').getTime();
   const maxDate = new Date('2024-04-25T00:00:00').getTime();
   const min_required_time = 30 * 24 * 60 * 60 * 1000; // Approximate 30 days in milliseconds
 
   const [dateRange, setDateRange] = useState<number[]>([minDate, maxDate]);
-
+  
   const handleSliderChange = (values: number[]) => {
     if (values[1] - values[0] < min_required_time) {
       if (values[0] === dateRange[0]) {

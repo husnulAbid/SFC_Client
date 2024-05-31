@@ -11,9 +11,9 @@ const fastapi_project_url = 'http://127.0.0.1:5100';
 
 
 const fetchRttPredictionData = async (
-  circuit_id: number
+  circuit_id: number, startTrainingDate: string, endTrainingDate: string
 ) => {
-  const apiUrl = `${fastapi_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=168&target_att=maxrtt_avg&hour_ahead=24`;
+  const apiUrl = `${fastapi_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=168&target_att=maxrtt_avg&hour_ahead=24&start_date=${startTrainingDate}&end_date=${endTrainingDate}`;
 
   try {
     const response = await fetch(apiUrl);
@@ -45,8 +45,8 @@ function NetworkRTT() {
   const [lineChartDataActual, setLineChartDataActual] = useState<number[]>([]);
   const [lineChartDataPredicted, setLineChartDataPredicted] = useState<number[]>([]);
 
-  const [startTrainingDate, setStartTrainingDate] = useState<string>('');
-  const [endTrainingDate, setEndTrainingDate] = useState<string>('');
+  const [startTrainingDate, setStartTrainingDate] = useState<string>('2023-11-11');
+  const [endTrainingDate, setEndTrainingDate] = useState<string>('2024-04-25');
 
   const handleSelectedCircuitID = async (optionsCircuitID: {
     key: string;
@@ -57,7 +57,7 @@ function NetworkRTT() {
 
   const handleShowPrediction = async () => {
     try {
-      const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key));
+      const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key), startTrainingDate, endTrainingDate);
       const predictionData = rtt_PredictionApiData["prediction_values"];
 
       const chartLabels = predictionData.map((item: any) => item.date_time);
@@ -113,8 +113,6 @@ function NetworkRTT() {
           </div>
           
           <DateTimeSlider onDateRangeChange={handleTrainingDateRangeChange} />
-
-          <p>start: {startTrainingDate} , end: {endTrainingDate}</p>
 
           <button
             onClick={handleShowPrediction}
