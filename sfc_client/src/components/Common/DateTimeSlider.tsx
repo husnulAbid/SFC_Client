@@ -8,9 +8,8 @@ interface DateTimeRangeSliderProps {
   onDateRangeChange: (start: string, end: string) => void; // Function to handle date range change
 }
 
-
 const DateTimeSlider: React.FC<DateTimeRangeSliderProps> = ({ onDateRangeChange }) => {
-  const minDate = new Date('2023-11-11T00:00:00').getTime();
+  const minDate = new Date('2023-11-15T00:00:00').getTime();
   const maxDate = new Date('2024-04-25T00:00:00').getTime();
   const min_required_time = 30 * 24 * 60 * 60 * 1000; // Approximate 30 days in milliseconds
 
@@ -38,7 +37,7 @@ const DateTimeSlider: React.FC<DateTimeRangeSliderProps> = ({ onDateRangeChange 
 
   return (
     <div className="date-time-range-slider">
-      <label style={{marginLeft: '100px'}}>Training Range : </label>
+      <label style={{marginLeft: '72px'}}>Training Range : </label>
       <div className="date-input">
         <input
           type="text"

@@ -1,6 +1,14 @@
 .inputNetworkRtt{
-  margin-top: 80px;
+  display: block;
+  margin-top: 40px;
   margin-left: -20%;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  margin-left: 20%;  
 }
 
 .selectCircuitIdDropdown{
@@ -9,15 +17,19 @@
 }
 
 .weButton{
-  float: left;
-  margin-left: 17%;
-  margin-top: 2%;
+  float: center;
+  margin-left: 53%;
+  margin-top: 3%;
+}
+
+.secondLineDropdown{
+  padding-right: 6%;
 }
 
 .outputRttPredictionSection{
   float: left;
   display: inline-flex;
-  margin-top: 5%;
+  margin-top: 4%;
   margin-left: 0%;
   margin-right: 18%;
   width: 120%;
