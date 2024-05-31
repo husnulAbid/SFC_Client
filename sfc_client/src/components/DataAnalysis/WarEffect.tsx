@@ -93,7 +93,7 @@ function WarEffect() {
         <h5>War Effect on Bangladesh</h5>
 
         <div className="inputWarEffect">
-          <div className="selectMetricTypeDropdown">
+          <div className="selectMetricTypeDropdownWarEffect">
             Metric :
             <ScrollableDropdown
               options={optionsMetricType}
@@ -103,7 +103,7 @@ function WarEffect() {
 
           <button
             onClick={handleShowGraphButtonClick}
-            className="btn btn-primary weButton "
+            className="btn btn-primary weButtonWarEffect"
           >
             Show Graph{" "}
           </button>

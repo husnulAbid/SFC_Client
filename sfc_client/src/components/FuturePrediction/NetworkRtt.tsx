@@ -198,7 +198,7 @@ function NetworkRTT() {
 
           <button
             onClick={handleShowPrediction}
-            className="btn btn-primary weButton "
+            className="btn btn-primary weButtonNetworkRTT"
           >
             Show Prediction{" "}
           </button>
