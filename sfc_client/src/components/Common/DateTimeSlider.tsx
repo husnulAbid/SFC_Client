@@ -43,7 +43,7 @@ const DateTimeSlider: React.FC<DateTimeRangeSliderProps> = ({ onDateRangeChange 
           type="text"
           value={formatDate(dateRange[0])}
           readOnly
-          style={{marginLeft: '10px', textAlign: 'center'}}
+          style={{marginLeft: '10px', textAlign: 'center', backgroundColor: '#333', border: '#333'}}
         />
       </div>
       <div className="range-slider">
@@ -105,7 +105,7 @@ const DateTimeSlider: React.FC<DateTimeRangeSliderProps> = ({ onDateRangeChange 
           type="text"
           value={formatDate(dateRange[1])}
           readOnly
-          style={{marginLeft: '20px', textAlign: 'center'}}
+          style={{marginLeft: '20px', textAlign: 'center', backgroundColor: '#333', border: '#333'}}
         />
       </div>
     </div>
