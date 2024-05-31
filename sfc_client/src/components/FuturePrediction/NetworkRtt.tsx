@@ -1,14 +1,14 @@
 import { useState } from "react";
 
-import React from "react";
 import Sidebar from "../SideBar";
 import ScrollableDropdown from "../Common/ScrollableDropdown";
 import MultiLineChart from "../Common/MultiLineChart";
 
 import "../../assets/css/NetworkRtt.css";
-
+import DateTimeSlider from "../Common/DateTimeSlider";
 
 const fastapi_project_url = 'http://127.0.0.1:5100';
+
 
 const fetchRttPredictionData = async (
   circuit_id: number
@@ -45,6 +45,9 @@ function NetworkRTT() {
   const [lineChartDataActual, setLineChartDataActual] = useState<number[]>([]);
   const [lineChartDataPredicted, setLineChartDataPredicted] = useState<number[]>([]);
 
+  const [startTrainingDate, setStartTrainingDate] = useState<string>('');
+  const [endTrainingDate, setEndTrainingDate] = useState<string>('');
+
   const handleSelectedCircuitID = async (optionsCircuitID: {
     key: string;
     value: string;
@@ -68,6 +71,11 @@ function NetworkRTT() {
     } catch (error: any) {
       console.error(error.message);
     }
+  };
+
+  const handleTrainingDateRangeChange = (start: string, end: string) => {
+    setStartTrainingDate(start);
+    setEndTrainingDate(end);
   };
 
   const chartData = {
@@ -103,6 +111,10 @@ function NetworkRTT() {
               onSelect={handleSelectedCircuitID}
             />
           </div>
+          
+          <DateTimeSlider onDateRangeChange={handleTrainingDateRangeChange} />
+
+          <p>start: {startTrainingDate} , end: {endTrainingDate}</p>
 
           <button
             onClick={handleShowPrediction}
