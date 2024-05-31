@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useRef } from 'react';
 import { Line } from "react-chartjs-2";
 import "../../assets/css/MultiLineChart.css";
 
 import { Chart } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
+
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 
 Chart.register(annotationPlugin);
 
@@ -18,6 +21,7 @@ type MultiLineChartProps = {
     }[];
   };
 };
+
 
 const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
   const options = {
@@ -56,13 +60,29 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
     
   };
 
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  const downloadPDF = () => {
+    if (chartRef.current) {
+      html2canvas(chartRef.current).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF();
+        const imgWidth = 190;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+        pdf.save('predictive_chart.pdf');
+      });
+    }
+  };
+
+
   return (
     <div className="multi-line-chart-container">
-
-
-      <div className="mult-line-chart">
+      <div className="mult-line-chart" ref={chartRef}>
         <Line data={data} options={options}/>
       </div>
+
+      <button className='btn btn-primary' onClick={downloadPDF} style={{marginTop: '5%', marginLeft: '43%', width: '15%'}}>Download as PDF</button>
     </div>
   );
 };
