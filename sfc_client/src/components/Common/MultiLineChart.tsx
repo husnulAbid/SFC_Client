@@ -25,7 +25,7 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
       x: {
         title: {
           display: true,
-          text: 'DateTime' as string,
+          text: 'Date Time' as string,
           color: 'white',
         },
         ticks:{
