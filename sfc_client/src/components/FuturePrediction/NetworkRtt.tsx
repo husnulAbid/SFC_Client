@@ -107,6 +107,8 @@ function NetworkRTT() {
 
   const handleShowPrediction = async () => {
     try {
+      setLineChartDataPredicted([]);
+
       const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key), startTrainingDate, endTrainingDate, String(selectedTargetAttribute?.key), Number(selectedPredictAhead?.key), Number(selectedShowResultFor?.key));
       const predictionData = rtt_PredictionApiData["prediction_values"];
 
