@@ -29,7 +29,8 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
           color: 'white',
         },
         ticks:{
-          color: 'white'
+          color: 'white',
+          maxTicksLimit: 14,
         }
       },
       y: {
@@ -42,11 +43,10 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
           color: 'white'
         }
       },
-      
     },    
     plugins: {
       legend: {
-        display: false,
+        display: true,
       },
       annotation: {
         drawTime: "afterDraw" as const,
@@ -58,7 +58,7 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
 
   return (
     <div className="multi-line-chart-container">
-      <h6>Actual vs Predicted RTT Values</h6>
+
 
       <div className="mult-line-chart">
         <Line data={data} options={options}/>

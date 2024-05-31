@@ -110,7 +110,11 @@ function NetworkRTT() {
       const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key), startTrainingDate, endTrainingDate, String(selectedTargetAttribute?.key), Number(selectedPredictAhead?.key), Number(selectedShowResultFor?.key));
       const predictionData = rtt_PredictionApiData["prediction_values"];
 
-      const chartLabels = predictionData.map((item: any) => item.date_time);
+      const chartLabels = predictionData.map((item: any) => {
+        const dateTimeParts = String(item.date_time).substring(5, 11) + ' ' + String(Math.max(Number(String(item.date_time).substring(17, 19))-2, 0)) + 'H';
+        return dateTimeParts;
+      });
+
       const lineChartDataActual = predictionData.map((item: any) => item.actual_rtt);
       const lineChartDataPredicted = predictionData.map((item: any) => item.predicted_rtt);
 
