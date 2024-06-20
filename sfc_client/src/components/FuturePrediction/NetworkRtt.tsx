@@ -34,9 +34,9 @@ const fetchRttPredictionData = async (
 function NetworkRTT() {
 
   const optionsCircuitID = [
-    { key: "10723", value: "10723" },
-    { key: "10799", value: "10799" },
-    { key: "10855", value: "10855" },
+    { key: "10723", value: "119001" },
+    { key: "10799", value: "119002" },
+    { key: "10855", value: "119003" },
   ];
 
   const optionsTargetAttribute = [
@@ -79,6 +79,8 @@ function NetworkRTT() {
   const [startTrainingDate, setStartTrainingDate] = useState<string>('2023-11-15');
   const [endTrainingDate, setEndTrainingDate] = useState<string>('2024-04-25');
 
+  const [chartLoading, setChatLoading] = useState(false);
+
   const handleSelectedCircuitID = async (optionsCircuitID: {
     key: string;
     value: string;
@@ -108,9 +110,10 @@ function NetworkRTT() {
   };
 
   const handleShowPrediction = async () => {
-    try {
-      setLineChartDataPredicted([]);
+    setChatLoading(true);
+    setLineChartDataPredicted([]);
 
+    try {
       const rtt_PredictionApiData = await fetchRttPredictionData(Number(selectedCircuitID?.key), startTrainingDate, endTrainingDate, String(selectedTargetAttribute?.key), Number(selectedPredictAhead?.key), Number(selectedShowResultFor?.key));
       const predictionData = rtt_PredictionApiData["prediction_values"];
 
@@ -128,6 +131,9 @@ function NetworkRTT() {
       
     } catch (error: any) {
       console.error(error.message);
+    
+    } finally {
+      setChatLoading(false);
     }
   };
 
@@ -202,7 +208,7 @@ function NetworkRTT() {
             onClick={handleShowPrediction}
             className="btn btn-primary weButtonNetworkRTT"
           >
-            Show Prediction{" "}
+            {chartLoading ? 'Predicting.....' : 'Show Prediction'}
           </button>
         </div>
 
