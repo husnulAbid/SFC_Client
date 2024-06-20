@@ -82,7 +82,7 @@ const MultiLineChart: React.FC<MultiLineChartProps> = ({ data }) => {
         <Line data={data} options={options}/>
       </div>
 
-      <button className='btn btn-primary' onClick={downloadPDF} style={{marginTop: '5%', marginLeft: '43%', width: '15%'}}>Download as PDF</button>
+      <button className='btn btn-primary' onClick={downloadPDF} style={{marginTop: '5%', marginLeft: '43%', width: '17%'}}>Download as PDF</button>
     </div>
   );
 };
