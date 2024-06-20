@@ -1,3 +1,4 @@
+import { DJANGO_API_URL } from '../../constants';
 import { useState } from "react";
 import Sidebar from "../SideBar";
 import ScrollableDropdown from "../Common/ScrollableDropdown";
@@ -6,7 +7,7 @@ import PieChart from "../Common/PieChart";
 import "../../assets/css/MeatConsumptionCountry.css";
 
 
-const django_project_url = 'http://127.0.0.1:7800';
+const django_project_url = DJANGO_API_URL;
 
 interface MeatConsumptionDataType {
   beef_consumption: string;

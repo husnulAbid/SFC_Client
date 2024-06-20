@@ -1,3 +1,5 @@
+import { FLASK_API_URL } from '../../constants';
+
 import { useState } from "react";
 
 import Sidebar from "../SideBar";
@@ -7,13 +9,13 @@ import MultiLineChart from "../Common/MultiLineChart";
 import "../../assets/css/NetworkRtt.css";
 import DateTimeSlider from "../Common/DateTimeSlider";
 
-const fastapi_project_url = 'http://127.0.0.1:5100';
+const flask_api_project_url = FLASK_API_URL;
 
 
 const fetchRttPredictionData = async (
   circuit_id: number, startTrainingDate: string, endTrainingDate: string, selectedTargetAttribute: string, selectedPredictAhead: Number, selectedShowResultFor: Number
 ) => {
-  const apiUrl = `${fastapi_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=${selectedShowResultFor}&target_att=${selectedTargetAttribute}&hour_ahead=${selectedPredictAhead}&start_date=${startTrainingDate}&end_date=${endTrainingDate}`;
+  const apiUrl = `${flask_api_project_url}/prediction/network_rtt_prediction?circuit_id=${circuit_id}&next_hours=${selectedShowResultFor}&target_att=${selectedTargetAttribute}&hour_ahead=${selectedPredictAhead}&start_date=${startTrainingDate}&end_date=${endTrainingDate}`;
 
   try {
     const response = await fetch(apiUrl);
