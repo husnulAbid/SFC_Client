@@ -80,10 +80,10 @@ const Sidebar: any = () => {
             </Link>
 
             <Link
-              to="/future_prediction/housing_price"
+              to="/future_prediction/customer_rating"
               style={{ textDecoration: "none" }}
             >
-              <li>Housing Price</li>
+              <li>Customer Rating</li>
             </Link>
 
             <Link

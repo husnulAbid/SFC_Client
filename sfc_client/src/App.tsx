@@ -9,6 +9,7 @@ import WarEffect from "./components/DataAnalysis/WarEffect";
 import HousingPrice from "./components/FuturePrediction/HousingPrice";
 import WeatherForecast from "./components/FuturePrediction/WeatherForecast";
 import NetworkRTT from "./components/FuturePrediction/NetworkRtt";
+import CustomerRating from "./components/FuturePrediction/CustomerRating"
 
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
           <Route path="/future_prediction/housing_price" element={<HousingPrice />} />
           <Route path="/future_prediction/weather_forecast" element={<WeatherForecast />} />
           <Route path="/future_prediction/network_rtt" element={<NetworkRTT />} />
+          <Route path="/future_prediction/customer_rating" element={<CustomerRating />} />
         </Routes>
       </BrowserRouter>
     </div>
