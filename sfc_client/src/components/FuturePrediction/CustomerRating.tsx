@@ -87,18 +87,23 @@ function CustomerRating() {
 
         <div className="Input_text">
           <ModernTextArea
-            placeholder="Type Your Feedback...."
+            placeholder="Sorry the Emotion Extraction API is currently down. Please visit Git repo to check API code"
             onChange={handleTextareaChange}
           />
 
           <button
             onClick={handleShowCustomerRating}
-            disabled={!textareaValue.trim()}
+            disabled={true}
             className="btn btn-primary weButtonCustomerRating"
           >
             {ratingLoading ? 'Analyzing.....' : 'Extract Emotions'}
           </button>
         </div>
+
+        <p style={{marginTop: "30px" }}>
+          Git Repo: &nbsp;:&nbsp;
+          <a href="https://github.com/husnulAbid/SFC_Model/">SFC Model</a>
+        </p>
 
         <div className="Output_sentiment" style={{ marginLeft: "40px", marginTop: "50px" }}>
 
