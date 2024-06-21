@@ -61,7 +61,7 @@ const Sidebar: any = () => {
         )}
 
         <li onClick={toggleItem_2}>
-          Future Prediction
+          ML Models
           <span
             className={`arrow ${isItemOpen_2 ? "arrow-closed" : "arrow-open"}`}
           >

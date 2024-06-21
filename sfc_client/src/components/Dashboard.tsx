@@ -18,119 +18,10 @@ function Dashboard() {
       <Sidebar />
 
       <div className="mainBody">
-        <h5>Dashboard</h5>
-
-        <div className="dataAnalysisCards">
-          <h5 style={{ float: "left", margin: "5%" }}>Data Analysis</h5>
-
-          <Card
-            border="info"
-            style={{
-              display: "inline-flex",
-              float: "left",
-              width: "20%",
-              height: "20%",
-              color: "white",
-              background: "#464543",
-              marginTop: "10%",
-              marginLeft: "-15%",
-            }}
-          >
-            <Card.Img
-              variant="top"
-              src={meat_consumption_pie_img_1}
-              alt="Card Image"
-              style={{ width: "100%", height: "auto" }}
-            />
-
-            <Card.Body>
-              <Card.Text style={{ color: "white" }}>Meat Consumption</Card.Text>
-              <Card.Link
-                href="/data_analysis/meat_consumption"
-                style={{
-                  color: "#64DEFC",
-                  textDecoration: "none",
-                  fontWeight: "bold",
-                }}
-              >
-                View Page
-              </Card.Link>
-            </Card.Body>
-          </Card>
-
-          <Card
-            border="info"
-            style={{
-              display: "inline-flex",
-              float: "left",
-              width: "20%",
-              height: "20%",
-              color: "white",
-              background: "#464543",
-              marginTop: "10%",
-              marginLeft: "5%",
-            }}
-          >
-            <Card.Img
-              variant="top"
-              src={war_effect_img_1}
-              alt="Card Image"
-              style={{ width: "100%", height: "auto" }}
-            />
-
-            <Card.Body>
-              <Card.Text style={{ color: "white" }}>War Effect </Card.Text>
-              <Card.Link
-                href="/data_analysis/war_effect"
-                style={{
-                  color: "#64DEFC",
-                  textDecoration: "none",
-                  fontWeight: "bold",
-                }}
-              >
-                View Page
-              </Card.Link>
-            </Card.Body>
-          </Card>
-
-          <Card
-            border="info"
-            style={{
-              display: "inline-flex",
-              float: "left",
-              width: "20%",
-              height: "20%",
-              color: "white",
-              background: "#464543",
-              marginTop: "10%",
-              marginLeft: "5%",
-            }}
-          >
-            <Card.Img
-              variant="top"
-              src={tweet_trend_img_1}
-              alt="Card Image"
-              style={{ width: "100%", height: "auto" }}
-            />
-
-            <Card.Body>
-              <Card.Text style={{ color: "white" }}>Tweet Topics</Card.Text>
-              <Card.Link
-                href="/data_analysis/tweet_trend"
-                style={{
-                  color: "#64DEFC",
-                  textDecoration: "none",
-                  fontWeight: "bold",
-                }}
-              >
-                View Page
-              </Card.Link>
-            </Card.Body>
-          </Card>
-        </div>
+        <h4>Dashboard</h4>
 
         <div className="futurePredictCards">
-          <h5 style={{ float: "left", margin: "5%" }}>Future Predtiction</h5>
+          <h5 style={{ float: "left", margin: "5%" }}>Machine Learning Models</h5>
           
           
           <Card
@@ -238,6 +129,116 @@ function Dashboard() {
             </Card.Body>
           </Card>
         </div>
+        
+        <div className="dataAnalysisCards">
+          <h5 style={{ float: "left", margin: "5%" }}>Data Analysis</h5>
+
+          <Card
+            border="info"
+            style={{
+              display: "inline-flex",
+              float: "left",
+              width: "20%",
+              height: "20%",
+              color: "white",
+              background: "#464543",
+              marginTop: "10%",
+              marginLeft: "-8%",
+            }}
+          >
+            <Card.Img
+              variant="top"
+              src={meat_consumption_pie_img_1}
+              alt="Card Image"
+              style={{ width: "100%", height: "auto" }}
+            />
+
+            <Card.Body>
+              <Card.Text style={{ color: "white" }}>Meat Consumption</Card.Text>
+              <Card.Link
+                href="/data_analysis/meat_consumption"
+                style={{
+                  color: "#64DEFC",
+                  textDecoration: "none",
+                  fontWeight: "bold",
+                }}
+              >
+                View Page
+              </Card.Link>
+            </Card.Body>
+          </Card>
+
+          <Card
+            border="info"
+            style={{
+              display: "inline-flex",
+              float: "left",
+              width: "20%",
+              height: "20%",
+              color: "white",
+              background: "#464543",
+              marginTop: "10%",
+              marginLeft: "5%",
+            }}
+          >
+            <Card.Img
+              variant="top"
+              src={war_effect_img_1}
+              alt="Card Image"
+              style={{ width: "100%", height: "auto" }}
+            />
+
+            <Card.Body>
+              <Card.Text style={{ color: "white" }}>War Effect </Card.Text>
+              <Card.Link
+                href="/data_analysis/war_effect"
+                style={{
+                  color: "#64DEFC",
+                  textDecoration: "none",
+                  fontWeight: "bold",
+                }}
+              >
+                View Page
+              </Card.Link>
+            </Card.Body>
+          </Card>
+
+          <Card
+            border="info"
+            style={{
+              display: "inline-flex",
+              float: "left",
+              width: "20%",
+              height: "20%",
+              color: "white",
+              background: "#464543",
+              marginTop: "10%",
+              marginLeft: "5%",
+            }}
+          >
+            <Card.Img
+              variant="top"
+              src={tweet_trend_img_1}
+              alt="Card Image"
+              style={{ width: "100%", height: "auto" }}
+            />
+
+            <Card.Body>
+              <Card.Text style={{ color: "white" }}>Tweet Topics</Card.Text>
+              <Card.Link
+                href="/data_analysis/tweet_trend"
+                style={{
+                  color: "#64DEFC",
+                  textDecoration: "none",
+                  fontWeight: "bold",
+                }}
+              >
+                View Page
+              </Card.Link>
+            </Card.Body>
+          </Card>
+        </div>
+
       </div>
     </div>
   );
