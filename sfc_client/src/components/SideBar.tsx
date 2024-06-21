@@ -83,7 +83,7 @@ const Sidebar: any = () => {
               to="/future_prediction/customer_rating"
               style={{ textDecoration: "none" }}
             >
-              <li>Customer Rating</li>
+              <li>Emotions Extraction</li>
             </Link>
 
             <Link

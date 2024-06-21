@@ -4,7 +4,7 @@ import axios from 'axios';
 import Sidebar from "../SideBar";
 import React, { useState } from 'react';
 import ModernTextArea from "../Common/ModerTextArea";
-
+import '../../assets/css/CustomerFeedback.css'
 
 const flask_api_project_url = FLASK_API_URL;
 
@@ -27,16 +27,16 @@ function CustomerRating() {
   const [textareaValue, setTextareaValue] = useState('');
   const [ratingLoading, setRatingLoading] = useState(false);
 
-  const [angerValue, setAngerValue] = useState<number | null>(null);
-  const [disgustValue, setDisgustValue] = useState<number | null>(null);
-  const [fearValue, setFearValue] = useState<number | null>(null);
-  const [joyValue, setJoyValue] = useState<number | null>(null);
-  const [neutralValue, setNeutralValue] = useState<number | null>(null);
-  const [sadnessValue, setSadnessValue] = useState<number | null>(null);
-  const [surpriseValue, setSurpriseValue] = useState<number | null>(null);
+  const [angerValue, setAngerValue] = useState<number>(0);
+  const [disgustValue, setDisgustValue] = useState<number>(0);
+  const [fearValue, setFearValue] = useState<number>(0);
+  const [joyValue, setJoyValue] = useState<number>(0);
+  const [neutralValue, setNeutralValue] = useState<number>(0);
+  const [sadnessValue, setSadnessValue] = useState<number>(0);
+  const [surpriseValue, setSurpriseValue] = useState<number>(0);
 
-  const [majorSentimentLabel, setMajorSentimentLabel] = useState<string | null>('');
-  const [majorSentimentValue, setMajorSentimentValue] = useState<number | null>(null);
+  const [majorSentimentLabel, setMajorSentimentLabel] = useState<string>('');
+  const [majorSentimentValue, setMajorSentimentValue] = useState<number>(0);
   
 
   const handleTextareaChange = (value: string) => {
@@ -83,7 +83,7 @@ function CustomerRating() {
       <Sidebar />
 
       <div className="mainBody">
-        <h5>Customer Rating</h5>
+        <h5>Emotions Extraction From Feedback</h5>
 
         <div className="Input_text">
           <ModernTextArea
@@ -96,27 +96,52 @@ function CustomerRating() {
             disabled={!textareaValue.trim()}
             className="btn btn-primary weButtonCustomerRating"
           >
-            {ratingLoading ? 'Calculating.....' : 'Show Rating'}
+            {ratingLoading ? 'Analyzing.....' : 'Extract Emotions'}
           </button>
         </div>
 
-        <div className="Output_sentiment" style={{ marginLeft: "40px", marginTop: "60px" }}>
+        <div className="Output_sentiment" style={{ marginLeft: "40px", marginTop: "50px" }}>
+
+          <div className="emotion_show_style">
+            <span>Anger (😤) : {(angerValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={angerValue*100} style={{ width: '100%' }}/> 
+          </div>
+
+          <div className="emotion_show_style">
+            <span>Disgust (😩) : {(disgustValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={disgustValue*100} style={{ width: '100%' }}/> 
+          </div>
+
+          <div className="emotion_show_style">
+            <span>Fear (😨) : {(fearValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={fearValue*100} style={{ width: '100%' }}/> 
+          </div>
+
+          <div className="emotion_show_style">
+            <span>Joy (😃) : {(joyValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={joyValue*100} style={{ width: '100%' }}/> 
+          </div>
+
+          <div className="emotion_show_style">
+            <span>Neutral (😐) : {(neutralValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={neutralValue*100} style={{ width: '100%' }}/> 
+          </div>
+
+          <div className="emotion_show_style">
+            <span>Sadness (😔) : {(sadnessValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={sadnessValue*100} style={{ width: '100%' }}/> 
+          </div>
+
+          <div className="emotion_show_style">
+            <span>Surprise (😲) : {(surpriseValue*100)?.toFixed(2)}%</span>
+            <input type="range" min="0" max="100" value={surpriseValue*100} style={{ width: '100%' }}/> 
+          </div>
 
           <p>
-            Overall Sentiment: {majorSentimentLabel} <br></br> 
-            Sentiment Score: {majorSentimentValue?.toFixed(2)} <br></br> 
-          </p>
-
-          <p> 
-            --------------------------------------------- <br></br>
-            Detailed Emotions  <br></br> 
-            Anger: {angerValue?.toFixed(2)} <br></br> 
-            Disgust: {disgustValue?.toFixed(2)} <br></br> 
-            Fear: {fearValue?.toFixed(2)} <br></br> 
-            Joy: {joyValue?.toFixed(2)} <br></br> 
-            Neutral: {neutralValue?.toFixed(2)} <br></br> 
-            Sadness: {sadnessValue?.toFixed(2)} <br></br> 
-            Surprise: {surpriseValue?.toFixed(2)} <br></br> 
+            <br></br> <br></br> 
+            --------------------------------------------------------------------<br></br> 
+            Overall Sentiment: {majorSentimentLabel} <br></br>
+            --------------------------------------------------------------------<br></br> 
           </p>
 
         </div>
