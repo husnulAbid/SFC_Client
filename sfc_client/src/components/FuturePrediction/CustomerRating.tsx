@@ -2,7 +2,7 @@ import { FLASK_API_URL } from '../../constants';
 
 import axios from 'axios';
 import Sidebar from "../SideBar";
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ModernTextArea from "../Common/ModerTextArea";
 import '../../assets/css/CustomerFeedback.css'
 

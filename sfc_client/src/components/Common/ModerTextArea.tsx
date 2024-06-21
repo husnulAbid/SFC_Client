@@ -1,4 +1,4 @@
-import React, { useState, FC, ChangeEvent, FocusEvent } from 'react';
+import { useState, FC, ChangeEvent, FocusEvent } from 'react';
 import '../../assets/css/ModerTextArea.css'; // Import the CSS file for styling
 
 
@@ -12,6 +12,9 @@ const ModernTextArea: FC<ModernTextAreaProps> = ({ label, placeholder, onChange 
   const [value, setValue] = useState('');
   const [isFocused, setIsFocused] = useState(false);
 
+  const [tempValue, setTempValue] = useState('');
+  const [tempBool, setTempBool] = useState(false);
+
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setValue(e.target.value);
     if (onChange) {
@@ -20,10 +23,13 @@ const ModernTextArea: FC<ModernTextAreaProps> = ({ label, placeholder, onChange 
   };
 
   const handleFocus = (e: FocusEvent<HTMLTextAreaElement>) => {
+    setTempValue(e.target.value)
+    setTempBool(false)
     setIsFocused(true);
   };
 
   const handleBlur = (e: FocusEvent<HTMLTextAreaElement>) => {
+    setTempValue(e.target.value)
     setIsFocused(false);
   };
 
@@ -38,6 +44,8 @@ const ModernTextArea: FC<ModernTextAreaProps> = ({ label, placeholder, onChange 
         onBlur={handleBlur}
         className="textarea-field"
       />
+
+      {tempBool && <p>{tempValue}</p>}
     </div>
   );
 };
