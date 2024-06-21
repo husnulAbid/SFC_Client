@@ -7,7 +7,7 @@ import "../assets/css/Dashboard.css";
 import meat_consumption_pie_img_1 from "../assets/photo/meat_consumption_1.png";
 import war_effect_img_1 from "../assets/photo/war_effect_1.png";
 import tweet_trend_img_1 from "../assets/photo/tweet_trend_1.jpg";
-import housing_price_img_1 from "../assets/photo/housing_price_1.png";
+import emotion_extraction_img_1 from "../assets/photo/emotion_extraction_1.png";
 import weather_img_1 from "../assets/photo/weather_1.jpg";
 import rtt_prediction_2 from "../assets/photo/rtt_prediction_2.jpg"
 
@@ -183,15 +183,15 @@ function Dashboard() {
           >
             <Card.Img
               variant="top"
-              src={housing_price_img_1}
+              src={emotion_extraction_img_1}
               alt="Card Image"
               style={{ width: "100%", height: "auto" }}
             />
 
             <Card.Body>
-              <Card.Text style={{ color: "white" }}>Housing Price</Card.Text>
+              <Card.Text style={{ color: "white" }}>Emotions Extraction</Card.Text>
               <Card.Link
-                href="/future_prediction/housing_price"
+                href="/future_prediction/customer_rating"
                 style={{
                   color: "#64DEFC",
                   textDecoration: "none",

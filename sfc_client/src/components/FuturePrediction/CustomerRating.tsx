@@ -140,7 +140,7 @@ function CustomerRating() {
           <p>
             <br></br> <br></br> 
             --------------------------------------------------------------------<br></br> 
-            Overall Sentiment: {majorSentimentLabel} <br></br>
+            Overall Sentiment: {(majorSentimentValue*100)?.toFixed(0)}% {majorSentimentLabel} feelings <br></br>
             --------------------------------------------------------------------<br></br> 
           </p>
 
