@@ -1,2 +1,2 @@
-export const DJANGO_API_URL = "http://13.60.62.51:7800";
-export const FLASK_API_URL = "http://13.60.62.51:5100";
+export const DJANGO_API_URL = "http://13.48.108.53:7800";
+export const FLASK_API_URL = "http://13.48.108.53:5100";
