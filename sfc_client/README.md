@@ -5,6 +5,8 @@ Using SFC Client which is build with React, we can visualize data analytics API.
 
 ## Features 
     * Dashboard
+    * Network RTT prediction
+    * Emotions extraction from feedback
     * Meat consumption data analysis
     * War effect data analysis
 
