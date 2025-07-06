@@ -17,6 +17,14 @@
   margin-left: 120px;
 }
 
+.mccResultButton:disabled{
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+  color: #fff !important;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
 .inputSection_2{
   float: left;
   clear: left;
